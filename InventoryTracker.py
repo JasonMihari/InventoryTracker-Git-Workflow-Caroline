@@ -8,7 +8,11 @@ class InventoryTracker:
     def view_inventory(self):
         return self.inventory
 
+    def checkStockLevel(self, item_name):
+        return self.inventory.get(item_name, 0)
+
 
 tracker = InventoryTracker()
 tracker.add_item("Apples", 10)
 print(tracker.view_inventory())
+print("Stock level for Apples:", tracker.checkStockLevel("Apples"))
